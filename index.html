@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Qarşılıqlı</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+        }
+        
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeOut 0.5s ease 3s forwards;
+        }
+        
+        @keyframes fadeOut {
+            to { opacity: 0; visibility: hidden; }
+        }
+        
+        .loading-logo {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: wave 1.5s ease-in-out infinite;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            50% { transform: scale(1.15) rotate(0deg); }
+            75% { transform: scale(1.1) rotate(5deg); }
+        }
+        
+        .app-content {
+            opacity: 0;
+            animation: fadeIn 0.5s ease 3s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideDown {
+            from {
+                transform: translateX(-50%) translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(-50%) translateY(-100px);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .user-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #dc2743;
+        }
+        
+        .username {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .balance {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .content-wrapper {
+            padding-bottom: 80px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 15px;
+            color: #1976d2;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .skip-ad-section {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .skip-ad-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .skip-ad-title {
+            font-size: 22px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .skip-ad-instruction {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .skip-ad-reward {
+            font-size: 24px;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .skip-ad-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+        
+        .skip-ad-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-30%, -30%) scale(1.1); }
+        }
+        
+        .skip-ad-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .skip-ad-user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .skip-ad-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .skip-ad-username {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .skip-ad-post-info {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .skip-ad-action {
+            font-size: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skip-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(255,215,0,0.4);
+        }
+        
+        .skip-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .completed-ads {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        .completed-ads-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #666;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .completed-ad-item {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+        
+        .completed-ad-user {
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .completed-ad-reward {
+            color: #FFD700;
+            font-weight: bold;
+        }
+        
+        .no-skip-ads {
+            text-align: center;
+            padding: 60px 20px;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .no-skip-ads-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+        
+        .ad-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .ad-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .ad-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .action-btn {
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+        }
+        
+        .ad-type-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .ad-type-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .ad-type-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .ad-type-price {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .create-ad-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .create-ad-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .create-ad-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .my-ad {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .my-ad-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid rgba(255,255,255,0.5);
+        }
+        
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            color: #333;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            padding: 10px 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-around;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .nav-btn {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            color: #999;
+        }
+        
+        .nav-btn.active {
+            color: #dc2743;
+        }
+        
+        .nav-icon {
+            font-size: 24px;
+        }
+        
+        .nav-label {
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .modal-header {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #dc2743;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .modal-btn-cancel {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .modal-btn-confirm {
+            background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-screen">
+        <div class="loading-logo">
+            <svg viewBox="0 0 24 24" fill="none" style="width: 80px; height: 80px;">
+                <defs>
+                    <linearGradient id="loadGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#f09433"/>
+                        <stop offset="50%" style="stop-color:#dc2743"/>
+                        <stop offset="100%" style="stop-color:#bc1888"/>
+                    </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#loadGrad)" stroke-width="2.5" fill="none"/>
+                <circle cx="12" cy="12" r="5" stroke="url(#loadGrad)" stroke-width="2.5" fill="none"/>
+                <circle cx="18.5" cy="5.5" r="1.8" fill="url(#loadGrad)"/>
+            </svg>
+        </div>
+    </div>
+
+    <div class="container app-content">
+        <div class="header">
+            <div class="logo">
+                <svg width="30" height="30" viewBox="0 0 24 24">
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#f09433"/>
+                            <stop offset="50%" style="stop-color:#dc2743"/>
+                            <stop offset="100%" style="stop-color:#bc1888"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="2" y="2" width="20" height="20" rx="5" stroke="url(#grad1)" stroke-width="2" fill="none"/>
+                    <circle cx="12" cy="12" r="4" stroke="url(#grad1)" stroke-width="2" fill="none"/>
+                    <circle cx="18" cy="6" r="1.5" fill="url(#grad1)"/>
+                </svg>
+                Instagram Qarşılıqlı
+            </div>
+            <div id="userInfo"></div>
+        </div>
+
+        <div class="content-wrapper" id="mainContent"></div>
+
+        <div class="bottom-nav">
+            <div class="nav-container">
+                <button class="nav-btn active" onclick="app.switchTab('earn')" id="navEarn">
+                    <div class="nav-icon">💰</div>
+                    <div class="nav-label">Qızıl Qazan</div>
+                </button>
+                <button class="nav-btn" onclick="app.switchTab('create')" id="navCreate">
+                    <div class="nav-icon">➕</div>
+                    <div class="nav-label">Reklam Ver</div>
+                </button>
+                <button class="nav-btn" onclick="app.switchTab('myads')" id="navMyads">
+                    <div class="nav-icon">📊</div>
+                    <div class="nav-label">Reklamlarım</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" id="modalTitle"></div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const app = {
+            userData: null,
+            allAds: { like: [], comment: [], view: [] },
+            skipAds: [],
+            completedSkipAds: [],
+            currentTab: 'earn',
+            
+            adTypes: {
+                like: { name: 'Like at', price: 100, reward: 25, icon: '❤️', target: 10 },
+                comment: { name: 'Şərh yaz', price: 150, reward: 25, icon: '💬', target: 10 },
+                view: { name: 'İzlə', price: 50, reward: 25, icon: '👁️', target: 10 }
+            },
+
+            async init() {
+                setTimeout(async () => {
+                    await this.checkUserProfile();
+                }, 3000);
+            },
+
+            async checkUserProfile() {
+                // Əvvəlcə lokal profil yoxla
+                if (this.userData) {
+                    await this.loadAllAdsFromStorage();
+                    this.render();
+                    return;
+                }
+
+                // Storage-də profil yoxla
+                try {
+                    if (window.storage) {
+                        const result = await window.storage.get('current_user', false);
+                        if (result && result.value) {
+                            const savedUsername = result.value;
+                            this.userData = {
+                                username: savedUsername,
+                                balance: 300,
+                                myAds: { like: null, comment: null, view: null },
+                                profilePic: `https://ui-avatars.com/api/?name=${savedUsername}&background=dc2743&color=fff&size=80`
+                            };
+                            await this.loadUserData();
+                            await this.loadAllAdsFromStorage();
+                            this.render();
+                            return;
+                        }
+                    }
+                } catch (error) {
+                    console.log('Storage yoxdur, yeni profil yaradılacaq');
+                }
+                
+                // Profil yoxdursa yarat
+                this.showProfileSetup();
+            },
+
+            showProfileSetup() {
+                document.getElementById('modalTitle').textContent = '👤 Profil Yarat';
+                document.getElementById('modalBody').innerHTML = `
+                    <div class="info-box" style="margin-bottom: 20px;">
+                        <strong>Xoş gəlmisiniz!</strong><br>
+                        İstifadə etmək üçün ad daxil edin
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Adınız</label>
+                        <input type="text" id="profileName" class="form-input" placeholder="Məs: Nicat" maxlength="20">
+                    </div>
+                    <div class="modal-buttons">
+                        <button class="modal-btn modal-btn-confirm" onclick="app.createProfile()" style="width: 100%;">
+                            Təsdiq et
+                        </button>
+                    </div>
+                `;
+                document.getElementById('modal').classList.add('active');
+            },
+
+            async createProfile() {
+                const name = document.getElementById('profileName').value.trim();
+                
+                if (!name || name.length < 2) {
+                    alert('Zəhmət olmasa düzgün ad daxil edin!');
+                    return;
+                }
+
+                // Storage olmasa belə işləsin
+                this.userData = {
+                    username: name,
+                    balance: 300,
+                    myAds: { like: null, comment: null, view: null },
+                    profilePic: `https://ui-avatars.com/api/?name=${name}&background=dc2743&color=fff&size=80`
+                };
+                
+                // Storage-ə yazmağa çalış, xəta olsa da davam et
+                try {
+                    if (window.storage) {
+                        await window.storage.set('current_user', name, false);
+                        await this.saveUserData();
+                    }
+                } catch (error) {
+                    console.log('Storage xətası (problem deyil):', error);
+                }
+                
+                await this.loadAllAdsFromStorage();
+                this.closeModal();
+                this.render();
+                
+                alert(`✅ Xoş gəldiniz ${name}!\n\n300 qızılla başlayırsınız!`);
+            },
+
+            async loadUserData() {
+                if (!window.storage) return;
+                
+                try {
+                    const userKey = `user:${this.userData.username}`;
+                    const result = await window.storage.get(userKey, true);
+                    
+                    if (result && result.value) {
+                        const savedData = JSON.parse(result.value);
+                        this.userData.balance = savedData.balance;
+                        this.userData.myAds = savedData.myAds;
+                    } else {
+                        await this.saveUserData();
+                    }
+                } catch (error) {
+                    console.log('İstifadəçi məlumatları yüklənə bilmədi:', error);
+                }
+            },
+
+            async saveUserData() {
+                if (!window.storage) return;
+                
+                try {
+                    const userKey = `user:${this.userData.username}`;
+                    const userData = {
+                        username: this.userData.username,
+                        balance: this.userData.balance,
+                        myAds: this.userData.myAds
+                    };
+                    await window.storage.set(userKey, JSON.stringify(userData), true);
+                } catch (error) {
+                    console.log('İstifadəçi məlumatları saxlanıla bilmədi:', error);
+                }
+            },
+
+            async loadAllAdsFromStorage() {
+                if (!window.storage) return;
+                
+                try {
+                    const types = ['like', 'comment', 'view'];
+                    
+                    for (const type of types) {
+                        this.allAds[type] = [];
+                        const keys = await window.storage.list(`ad:${type}:`, true);
+                        
+                        if (keys && keys.keys) {
+                            for (const key of keys.keys) {
+                                try {
+                                    const result = await window.storage.get(key, true);
+                                    if (result && result.value) {
+                                        const ad = JSON.parse(result.value);
+                                        if (ad.completed < this.adTypes[type].target) {
+                                            this.allAds[type].push(ad);
+                                        }
+                                    }
+                                } catch (err) {
+                                    console.log('Reklam oxuna bilmədi:', err);
+                                }
+                            }
+                        }
+                    }
+                } catch (error) {
+                    console.log('Reklamlar yüklənə bilmədi:', error);
+                }
+            },
+
+            generateSkipAds() {
+                // Skip ads funksiyasını söndür - yalnız real istifadəçilər
+                this.skipAds = [];
+            },
+
+            render() {
+                this.renderUserInfo();
+                this.renderContent();
+            },
+
+            renderUserInfo() {
+                document.getElementById('userInfo').innerHTML = `
+                    <div class="user-section">
+                        <div class="user-profile">
+                            <img src="${this.userData.profilePic}" alt="Profile" class="profile-pic">
+                            <div class="username">@${this.userData.username}</div>
+                        </div>
+                        <div class="balance">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                            </svg>
+                            ${this.userData.balance}
+                        </div>
+                    </div>
+                `;
+            },
+
+            switchTab(tab) {
+                this.currentTab = tab;
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                document.getElementById('nav' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+                this.renderContent();
+            },
+
+            renderContent() {
+                if (this.currentTab === 'earn') this.renderEarnSection();
+                else if (this.currentTab === 'create') this.renderCreateSection();
+                else if (this.currentTab === 'myads') this.renderMyAdsSection();
+            },
+
+            renderEarnSection() {
+                let html = '<div class="card"><div class="info-box"><strong>🔥 Real İstifadəçi Reklamları</strong><br>• Aşağıda digər istifadəçilərin reklamları görünür<br>• Like at, şərh yaz, video izlə və qızıl qazan<br>• Hər əməliyyatdan 25 qızıl qazanırsınız!</div></div>';
+
+                Object.keys(this.adTypes).forEach(type => {
+                    const t = this.adTypes[type];
+                    const ads = this.allAds[type].filter(a => a.username !== this.userData.username);
+                    html += `
+                        <div class="card">
+                            <div class="card-title">${t.icon} ${t.name} Reklamları</div>
+                            ${ads.length > 0 ? ads.map(a => `
+                                <div class="ad-item">
+                                    <div class="ad-user">
+                                        <div class="ad-avatar">${a.username[0].toUpperCase()}</div>
+                                        <div>
+                                            <div style="font-weight: 600;">@${a.username}</div>
+                                            <div style="font-size: 12px; color: #666;">+${t.reward} qızıl • Real istifadəçi</div>
+                                        </div>
+                                    </div>
+                                    <button class="action-btn" onclick="app.performAction('${type}', '${a.username}', '${a.videoUrl}')">
+                                        ${t.icon} ${t.name}
+                                    </button>
+                                </div>
+                            `).join('') : `
+                                <div class="empty-state">
+                                    <div style="font-size: 48px; margin-bottom: 15px;">📭</div>
+                                    <div style="font-size: 16px; font-weight: 600; color: #666; margin-bottom: 8px;">
+                                        Hələ reklam yoxdur
+                                    </div>
+                                    <div style="font-size: 14px; color: #999;">
+                                        İlk reklam verənlərdən olun!
+                                    </div>
+                                </div>
+                            `}
+                        </div>
+                    `;
+                });
+
+                document.getElementById('mainContent').innerHTML = html;
+            },
+
+            renderCreateSection() {
+                let html = '<div class="card"><div class="card-title">➕ Yeni Reklam Yarat</div><div class="info-box">Instagram video URL daxil edərək öz reklamınızı yaradın. Digər istifadəçilər görsün!</div></div>';
+                
+                Object.keys(this.adTypes).forEach(type => {
+                    const t = this.adTypes[type];
+                    html += `
+                        <div class="card">
+                            <div class="ad-type-card">
+                                <div class="ad-type-header">
+                                    <div class="ad-type-title"><span>${t.icon}</span> ${t.name}</div>
+                                    <div class="ad-type-price">${t.price} qızıl</div>
+                                </div>
+                                <div style="margin: 10px 0; color: #666; font-size: 14px;">
+                                    ${t.target} nəfər tamamlayanda reklam silinir
+                                </div>
+                                <button class="create-ad-btn" onclick="app.openCreateAdModal('${type}')" 
+                                    ${this.userData.myAds[type] || this.userData.balance < t.price ? 'disabled' : ''}>
+                                    ${this.userData.myAds[type] ? '✓ Aktiv' : this.userData.balance < t.price ? '⚠️ Balans az' : '➕ Yarat'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                document.getElementById('mainContent').innerHTML = html;
+            },
+
+            renderMyAdsSection() {
+                let html = '<div class="card"><div class="card-title">📊 Mənim Reklamlarım</div><div class="info-box">Aktiv reklamlarınızın statistikası</div></div>';
+                let hasAds = false;
+
+                Object.keys(this.adTypes).forEach(type => {
+                    if (this.userData.myAds[type]) {
+                        hasAds = true;
+                        const ad = this.userData.myAds[type];
+                        const t = this.adTypes[type];
+                        html += `
+                            <div class="card">
+                                <div class="my-ad">
+                                    <div class="my-ad-title">${t.icon} ${t.name} Reklamım</div>
+                                    <div style="font-size: 13px; color: #555; margin-bottom: 5px;">
+                                        <strong>Video:</strong> ${ad.videoUrl}
+                                    </div>
+                                    <div class="stats-row">
+                                        <div class="stat-item">
+                                            <span>👥</span>
+                                            <span>Baxış: ${ad.views}</span>
+                                        </div>
+                                        <div class="stat-item">
+                                            <span>✅</span>
+                                            <span>Tamamlanıb: ${ad.completed}/${t.target}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+
+                if (!hasAds) {
+                    html += `
+                        <div class="card">
+                            <div class="empty-state">
+                                <div style="font-size: 60px; margin-bottom: 20px;">📢</div>
+                                <div style="font-size: 18px; font-weight: bold; margin-bottom: 10px; color: #333;">
+                                    Hələ reklamınız yoxdur
+                                </div>
+                                <div style="color: #666;">
+                                    "Reklam Ver" bölməsinə keçid edərək ilk reklamınızı yaradın
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                document.getElementById('mainContent').innerHTML = html;
+            },
+
+            skipToAd(postUrl, reward) {
+                window.open(postUrl, '_blank');
+                
+                setTimeout(() => {
+                    const confirmed = confirm(`Əməliyyatı tamamladınızmı? Təsdiq etsəniz ${reward} qızıl əlavə olunacaq.`);
+                    if (confirmed) {
+                        this.userData.balance += reward;
+                        const completedAd = this.skipAds.shift();
+                        this.completedSkipAds.unshift(completedAd);
+                        if (this.completedSkipAds.length > 5) this.completedSkipAds.pop();
+                        this.saveUserData();
+                        this.render();
+                    }
+                }, 2000);
+            },
+
+            async performAction(type, username, videoUrl) {
+                const adOwner = username;
+                const actionTime = Date.now();
+                
+                window.open(videoUrl, '_blank');
+                
+                // Səhifə fokusa qayıdanda avtomatik ödəniş
+                const handleVisibilityChange = async () => {
+                    if (!document.hidden) {
+                        document.removeEventListener('visibilitychange', handleVisibilityChange);
+                        
+                        const t = this.adTypes[type];
+                        this.userData.balance += t.reward;
+                        
+                        // Bildiriş göstər
+                        this.showNotification(type, adOwner);
+                        
+                        // Reklamı yenilə
+                        const adIndex = this.allAds[type].findIndex(ad => ad.username === adOwner);
+                        if (adIndex !== -1) {
+                            this.allAds[type][adIndex].views++;
+                            this.allAds[type][adIndex].completed++;
+                            
+                            try {
+                                const adKey = `ad:${type}:${adOwner}`;
+                                await window.storage.set(adKey, JSON.stringify(this.allAds[type][adIndex]), true);
+                            } catch (error) {
+                                console.log('Reklam yenilənərkən xəta:', error);
+                            }
+                            
+                            if (this.allAds[type][adIndex].completed >= t.target) {
+                                try {
+                                    const adKey = `ad:${type}:${adOwner}`;
+                                    await window.storage.delete(adKey, true);
+                                } catch (error) {
+                                    console.log('Reklam silinərkən xəta:', error);
+                                }
+                                
+                                this.allAds[type].splice(adIndex, 1);
+                                if (this.userData.myAds[type] && this.userData.myAds[type].username === adOwner) {
+                                    this.userData.myAds[type] = null;
+                                }
+                            }
+                        }
+                        
+                        await this.saveUserData();
+                        this.render();
+                    }
+                };
+                
+                document.addEventListener('visibilitychange', handleVisibilityChange);
+            },
+
+            showNotification(type, adOwner) {
+                const t = this.adTypes[type];
+                let actionText = '';
+                
+                if (type === 'like') actionText = 'posta like atdı';
+                else if (type === 'comment') actionText = 'şərh yazdı';
+                else if (type === 'view') actionText = 'videoyu izlədi';
+                
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 15px;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                    z-index: 10000;
+                    font-weight: 600;
+                    animation: slideDown 0.5s ease;
+                    max-width: 90%;
+                    text-align: center;
+                `;
+                
+                notification.innerHTML = `
+                    <div style="font-size: 24px; margin-bottom: 5px;">${t.icon}</div>
+                    <div style="font-size: 15px;">
+                        <strong>${this.userData.username}</strong>, sizin ${adOwner} posta ${actionText}
+                    </div>
+                    <div style="font-size: 14px; margin-top: 5px; opacity: 0.9;">
+                        +${t.reward} qızıl əlavə edildi ✨
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideUp 0.5s ease';
+                    setTimeout(() => notification.remove(), 500);
+                }, 4000);
+            },
+
+            openCreateAdModal(type) {
+                const t = this.adTypes[type];
+                document.getElementById('modalTitle').textContent = `${t.icon} ${t.name} Reklamı Yarat`;
+                document.getElementById('modalBody').innerHTML = `
+                    <div class="form-group">
+                        <label class="form-label">Video URL</label>
+                        <input type="url" id="videoUrl" class="form-input" placeholder="https://www.instagram.com/p/...">
+                    </div>
+                    <div class="info-box">
+                        Qiymət: ${t.price} qızıl<br>
+                        Hər əməliyyat: ${t.reward} qızıl<br>
+                        ${t.target} nəfər tamamlayanda silinir<br>
+                        <strong>Bütün istifadəçilər görəcək!</strong>
+                    </div>
+                    <div class="modal-buttons">
+                        <button class="modal-btn modal-btn-cancel" onclick="app.closeModal()">Ləğv et</button>
+                        <button class="modal-btn modal-btn-confirm" onclick="app.createAd('${type}')">Təsdiq et</button>
+                    </div>
+                `;
+                document.getElementById('modal').classList.add('active');
+            },
+
+            closeModal() {
+                document.getElementById('modal').classList.remove('active');
+            },
+
+            async createAd(type) {
+                const videoUrl = document.getElementById('videoUrl').value.trim();
+                
+                if (!videoUrl) {
+                    alert('Video URL daxil edin!');
+                    return;
+                }
+
+                if (!videoUrl.includes('instagram.com')) {
+                    alert('Düzgün Instagram video URL daxil edin!');
+                    return;
+                }
+
+                const t = this.adTypes[type];
+                
+                if (this.userData.balance >= t.price) {
+                    this.userData.balance -= t.price;
+                    const newAd = {
+                        username: this.userData.username,
+                        videoUrl: videoUrl,
+                        completed: 0,
+                        views: 0,
+                        createdAt: Date.now()
+                    };
+                    this.userData.myAds[type] = newAd;
+                    this.allAds[type].push(newAd);
+                    
+                    try {
+                        const adKey = `ad:${type}:${this.userData.username}`;
+                        await window.storage.set(adKey, JSON.stringify(newAd), true);
+                        console.log('✅ Reklam uğurla əlavə edildi:', adKey);
+                    } catch (error) {
+                        console.log('❌ Reklam əlavə edilərkən xəta:', error);
+                    }
+                    
+                    await this.saveUserData();
+                    this.closeModal();
+                    
+                    alert('✅ Reklamınız uğurla yaradıldı!\n\n🎯 İndi bütün istifadəçilər görəcək və reklamınıza baxacaq!');
+                    
+                    await this.loadAllAdsFromStorage();
+                    this.render();
+                }
+            }
+        };
+
+        app.init();
+    </script>
+</body>
+</html>
